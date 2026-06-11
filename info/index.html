@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr" data-i18n-title="info.title">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Info — Onick Kanungo</title>
+  <meta name="description" content="À propos — Onick Kanungo, Creative Developer. Développeur créatif spécialisé en interfaces web, animation et design interactif.">
+  <meta name="author" content="Onick Kanungo">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" type="image/x-icon" href="../assets/favicon/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="preload" href="../assets/fonts/Breton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/images/profile/me.png" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="../styles/info.css">
+</head>
+<body>
+
+  <div class="intro-overlay" id="intro-overlay"></div>
+
+  <canvas class="info-canvas" id="info-canvas"></canvas>
+  <div class="info-vignette"></div>
+
+  <div class="page-title" id="page-title">Info</div>
+
+  <a class="chr-hover back-btn" data-chr="🡼BACK" href="../" id="back-btn" aria-label="Retour à l'accueil"></a>
+
+  <div class="info-main" id="info-main">
+    <div class="info-left">
+      <div class="info-photo-wrap">
+        <div class="frame-corner tl"></div>
+        <div class="frame-corner tr"></div>
+        <div class="frame-corner bl"></div>
+        <div class="frame-corner br"></div>
+        <img class="info-photo" src="../assets/images/profile/me.png" alt="Onick Kanungo" decoding="async" width="1122" height="1402">
+      </div>
+      <div class="info-meta">
+        <span class="info-meta-label" data-i18n="info.meta.based">Basé à</span>
+        <span class="info-meta-value" data-i18n="info.meta.based.value">Vannes, France</span>
+      </div>
+      <div class="info-meta">
+        <span class="info-meta-label" data-i18n="info.meta.status">Statut</span>
+        <span class="info-meta-value" data-i18n="info.meta.status.value">En recherche d'alternance</span>
+      </div>
+    </div>
+    <div class="info-right">
+      <div class="info-headline">
+        <div class="info-eyebrow" data-i18n="info.eyebrow">About</div>
+        <div class="info-name">Onick Kanungo.</div>
+        <div class="info-role" data-i18n="info.role">Développeur créatif & étudiant en informatique, spécialisé en développement web.</div>
+      </div>
+      <div class="info-desc" data-i18n="info.desc">Je conçois des expériences web sur mesure, où la précision technique rencontre l'émotion. Passionné par l'animation, l'interaction et le <span class="other-accent">détail</span>, je cherche toujours la symbiose entre l'art et l'information.</div>
+      <div class="info-skills">
+        <div class="skill-col">
+          <div class="skill-col-title" data-i18n="info.skills.frontend">Frontend</div>
+          <ul>
+            <li>HTML/CSS</li>
+            <li>JavaScript</li>
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>Tailwind</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col-title" data-i18n="info.skills.animation">Animation & 3D</div>
+          <ul>
+            <li>GSAP</li>
+            <li>Lenis</li>
+            <li>Three.js</li>
+            <li>WebGL/GLSL</li>
+            <li>Blender</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col-title" data-i18n="info.skills.backend">Backend</div>
+          <ul>
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>Python</li>
+            <li>Java</li>
+            <li>PHP</li>
+            <li>MongoDB</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col-title" data-i18n="info.skills.security">Sécurité & Outils</div>
+          <ul>
+            <li>Linux</li>
+            <li>Docker</li>
+            <li>Git</li>
+            <li>n8n</li>
+            <li>OpenAI API</li>
+            <li>Claude API</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-bottom" id="info-bottom">
+    <a class="chr-hover info-mail" data-chr="reachout@onick.co" href="mailto:reachout@onick.co" aria-label="Envoyer un mail"></a>
+    <span class="info-version">V1.0</span>
+  </div>
+
+  <script src="../js/vendor/gsap.min.js"></script>
+  <script src="../js/core-renderer.js"></script>
+  <script src="../js/hero-project.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/info.js"></script>
+</body>
+</html>
