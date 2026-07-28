@@ -1,6 +1,5 @@
 (function () {
-  const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-  const lang = browserLang.startsWith('fr') ? 'fr' : 'en';
+  const lang = 'en';
   document.documentElement.lang = lang;
   document.documentElement.dataset.lang = lang;
   window.__I18N_LANG = lang;
@@ -13,16 +12,11 @@
     return ch;
   };
 
-  if (lang === 'fr') {
-    window.__t = function (key) { return null; };
-    return;
-  }
-
   const T = {
     'meta.description': 'Creative developer specialized in web interfaces, animation and interactive design. Discover my projects and works.',
 
     'index.title': 'Onick Kanungo, Creative Developer',
-    'index.h1': 'Onick Kanungo, Creative Developer, computer science student in Vannes, specialized in web development, animation and interactive design.',
+    'index.h1': 'Onick Kanungo, Creative Developer, computer science student in Indore, India, specialized in web development, animation and interactive design.',
     'index.hero.tagline': 'Quiet creator, <span class="other-accent">bringing ideas to life</span>,<br>through motion, detail and softness.',
     'index.about.text': 'As a<span class="other-accent"> creative developer</span>, I craft tailor-made web experiences and <span class="other-accent">AI automations</span>, blending technical precision and <span class="other-accent">emotion</span>.',
     'index.about.sub': "My name is Onick. A passionate creator building memorable digital experiences and intelligent automation systems — always seeking the symbiosis between technology and emotion.",
@@ -48,7 +42,7 @@
     'info.desc': "I craft tailor-made web experiences where technical precision meets emotion. Passionate about animation, interaction and <span class=\"other-accent\">detail</span>, I always seek the symbiosis between art and information.",
     'info.meta.based': 'Based in',
     'info.meta.status': 'Status',
-    'info.meta.based.value': 'Vannes, France',
+    'info.meta.based.value': 'Indore, India',
     'info.meta.status.value': 'Looking for an apprenticeship',
     'info.skills.frontend': 'Frontend',
     'info.skills.animation': 'Animation & 3D',
@@ -61,7 +55,7 @@
     'contact.meta.base': 'Based in',
     'contact.meta.status': 'Status',
     'contact.meta.delay': 'Avg. response',
-    'contact.meta.base.value': 'Vannes, France',
+    'contact.meta.base.value': 'Indore, India',
     'contact.meta.status.value': 'Student / Freelance',
     'contact.meta.delay.value': '48h',
     'contact.eyebrow': 'Contact',

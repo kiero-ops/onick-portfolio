@@ -95,8 +95,8 @@ gsap.registerPlugin(ScrollTrigger);
 const introBg = document.getElementById('intro-bg');
 const pContent = document.getElementById('preloader-content');
 const pLogo = document.getElementById('preloader-logo');
-const pLuke = document.getElementById('preloader-luke');
-const pBaffait = document.getElementById('preloader-baffait');
+const pFirst = document.getElementById('preloader-first');
+const pLast = document.getElementById('preloader-last');
 const pDot = document.getElementById('preloader-dot');
 const tPanelRed = document.getElementById('t-panel-red');
 const tPanelDark = document.getElementById('t-panel-dark');
@@ -122,45 +122,45 @@ function splitIntoChars(el) {
 }
 
 const logoChar = splitIntoChars(pLogo);
-const lukeChars = splitIntoChars(pLuke);
-const baffaitChars = splitIntoChars(pBaffait);
-const allChars = [...lukeChars, ...baffaitChars];
-const allRevealEls = [...logoChar, ...lukeChars, ...baffaitChars];
+const firstChars = splitIntoChars(pFirst);
+const lastChars = splitIntoChars(pLast);
+const allChars = [...firstChars, ...lastChars];
+const allRevealEls = [...logoChar, ...firstChars, ...lastChars];
 
 
 function getCharGap() {
-  return parseFloat(getComputedStyle(pBaffait).fontSize) * 0.55;
+  return parseFloat(getComputedStyle(pLast).fontSize) * 0.55;
 }
 
 function layoutNames() {
-  const fs = parseFloat(getComputedStyle(pBaffait).fontSize);
+  const fs = parseFloat(getComputedStyle(pLast).fontSize);
   if (!fs) return;
   const baselineOffset = -0.06; 
 
-  const lukeLeft = pLuke.offsetLeft;
-  const lukeWidth = pLuke.offsetWidth;
+  const firstLeft = pFirst.offsetLeft;
+  const firstWidth = pFirst.offsetWidth;
   const gapPx = fs * 0.55;
 
-  const baffaitLeftPx = lukeLeft + lukeWidth + gapPx;
-  pBaffait.style.left = (baffaitLeftPx / fs) + 'em';
-  pBaffait.style.top = baselineOffset + 'em';
+  const lastLeftPx = firstLeft + firstWidth + gapPx;
+  pLast.style.left = (lastLeftPx / fs) + 'em';
+  pLast.style.top = baselineOffset + 'em';
 
-  const dotLeftPx = baffaitLeftPx + pBaffait.offsetWidth;
+  const dotLeftPx = lastLeftPx + pLast.offsetWidth;
   pDot.style.left = (dotLeftPx / fs) + 'em';
   pDot.style.top = baselineOffset + 'em';
 }
 layoutNames();
 
 gsap.set(pLogo, { opacity: 1 });
-gsap.set(pLuke, { opacity: 1 });
-gsap.set(pBaffait, { opacity: 1 });
+gsap.set(pFirst, { opacity: 1 });
+gsap.set(pLast, { opacity: 1 });
 gsap.set(allRevealEls, { yPercent: 110 });
 gsap.set(pDot, { opacity: 0 });
 
 gsap.set([pContent, tPanelRed, tPanelDark], { willChange: 'transform' });
 
 function getTotalWidth() {
-  return pLogo.offsetWidth + pLuke.offsetWidth + getCharGap() + pBaffait.offsetWidth + pDot.offsetWidth;
+  return pLogo.offsetWidth + pFirst.offsetWidth + getCharGap() + pLast.offsetWidth + pDot.offsetWidth;
 }
 
 let keepIntroNameAnchored = false;
@@ -224,7 +224,7 @@ master
   .add(() => {
     layoutNames();
     gsap.set(pContent, { x: -(getTotalWidth() / 2 - pLogo.offsetWidth / 2) });
-    gsap.set(pLuke, { x: 0 });
+    gsap.set(pFirst, { x: 0 });
   })
   .to(allRevealEls, {
     yPercent: 0,
@@ -282,7 +282,7 @@ master
       
       gsap.set(nameLayer, { mixBlendMode: 'difference' });
       const vwSize = (newFontSize / viewportSize.width) * 100;
-      [pLogo, pLuke, pBaffait, pDot].forEach(el => {
+      [pLogo, pFirst, pLast, pDot].forEach(el => {
         el.style.fontSize = `${vwSize}vw`;
       });
       void pContent.offsetWidth;
@@ -451,7 +451,7 @@ async function setupScrollReveal() {
   }
 
   
-  [pContent, pLogo, pLuke, pBaffait, pDot].forEach(el => gsap.killTweensOf(el));
+  [pContent, pLogo, pFirst, pLast, pDot].forEach(el => gsap.killTweensOf(el));
 
   const revealWrap = document.getElementById('reveal-image-wrap');
   const revealSeq = document.querySelectorAll('.reveal-seq');
@@ -615,8 +615,8 @@ async function setupScrollReveal() {
   const exitLeft = mobile ? '-35vw' : '-55vw';
   const exitRight = mobile ? '35vw' : '55vw';
   scrollTl.fromTo(pLogo, { x: '0vw', opacity: 1 }, { x: exitLeft, opacity: 0, duration: 0.7, ease: 'none' }, 0.3);
-  scrollTl.fromTo(pLuke, { x: '0vw', opacity: 1 }, { x: exitLeft, opacity: 0, duration: 0.7, ease: 'none' }, 0.3);
-  scrollTl.fromTo(pBaffait, { x: '0vw', opacity: 1 }, { x: exitRight, opacity: 0, duration: 0.7, ease: 'none' }, 0.3);
+  scrollTl.fromTo(pFirst, { x: '0vw', opacity: 1 }, { x: exitLeft, opacity: 0, duration: 0.7, ease: 'none' }, 0.3);
+  scrollTl.fromTo(pLast, { x: '0vw', opacity: 1 }, { x: exitRight, opacity: 0, duration: 0.7, ease: 'none' }, 0.3);
   scrollTl.fromTo(pDot, { x: '0vw', opacity: 1 }, { x: exitRight, opacity: 0, duration: 0.7, ease: 'none' }, 0.3);
 
   scrollTl.set(nameLayer, { autoAlpha: 0 }, 0.98);
@@ -1762,23 +1762,23 @@ function setupProjectsSection() {
         }
         return inners;
       }
-      var lukeEl = document.querySelector('.footer-name-luke');
-      var baffaitEl = document.querySelector('.footer-name-baffait');
+      var firstEl = document.querySelector('.footer-name-first');
+      var lastEl = document.querySelector('.footer-name-last');
       var dotEl = document.querySelector('.footer-name-dot');
-      if (!lukeEl || !baffaitEl) return;
+      if (!firstEl || !lastEl) return;
 
-      var lukeChars = rebuildChars(lukeEl, true);
-      var baffaitChars = rebuildChars(baffaitEl, false);
+      var firstChars = rebuildChars(firstEl, true);
+      var lastChars = rebuildChars(lastEl, false);
       var dotChars = dotEl ? rebuildChars(dotEl, false) : [];
 
       
       var ordered = [];
-      var lukeRev = lukeChars.slice().reverse();
-      var rightSide = baffaitChars.concat(dotChars);
-      var maxLen = Math.max(lukeRev.length, rightSide.length);
+      var firstRev = firstChars.slice().reverse();
+      var rightSide = lastChars.concat(dotChars);
+      var maxLen = Math.max(firstRev.length, rightSide.length);
       for (var i = 0; i < maxLen; i++) {
         if (rightSide[i]) ordered.push(rightSide[i]);
-        if (lukeRev[i]) ordered.push(lukeRev[i]);
+        if (firstRev[i]) ordered.push(firstRev[i]);
       }
 
       gsap.set(ordered, { yPercent: 110 });
@@ -1873,43 +1873,43 @@ function setupProjectsSection() {
 
   const PROJECTS = {
     'cyberdiag': {
-      desc: isEn ? "Showcase website for the CyberDiag app, presenting its features and benefits, and offering download for easy access." : "Site web de présentation de l'application CyberDiag, pour présenter ses fonctionnalités et ses avantages et proposer le téléchargement afin de faciliter son accès.",
-      category: isEn ? 'Website' : 'Site Web', year: '2026', tags: ['Gsap', 'Lenis', 'Three.js'],
+      desc: "Showcase website for the CyberDiag app, presenting its features and benefits, and offering download for easy access.",
+      category: 'Website', year: '2026', tags: ['Gsap', 'Lenis', 'Three.js'],
       images: ['assets/images/projects/CyberDiagWebsite/image1.png', 'assets/images/projects/CyberDiagWebsite/image2.png', 'assets/images/projects/CyberDiagWebsite/image3.png'],
     },
     'anima': {
-      desc: isEn ? "Website about animal rights, created to practice web animations with tools like GSAP and Lenis." : "Site web sur la cause animale afin de m'exercer à la création d'animations web avec des outils comme GSAP ou Lenis.",
-      category: isEn ? 'Website' : 'Site Web', year: '2026', tags: ['Gsap', 'Lenis'],
+      desc: "Website about animal rights, created to practice web animations with tools like GSAP and Lenis.",
+      category: 'Website', year: '2026', tags: ['Gsap', 'Lenis'],
       images: ['assets/images/projects/Anima/image1.png', 'assets/images/projects/Anima/image2.png', 'assets/images/projects/Anima/image3.png'],
     },
     'cyberdiag-app': {
-      desc: isEn ? "Desktop application designed for SMEs to perform comprehensive cybersecurity diagnostics. Intuitive interface to assess vulnerabilities and provide tailored recommendations." : "Application conçue pour les PME afin de réaliser des diagnostics de cybersécurité complets. Interface intuitive pour évaluer les vulnérabilités et proposer des recommandations personnalisées.",
-      category: isEn ? 'Desktop App' : 'Application Desktop', year: '2026', tags: ['Python', 'Gsap', 'Three.js'],
+      desc: "Desktop application designed for SMEs to perform comprehensive cybersecurity diagnostics. Intuitive interface to assess vulnerabilities and provide tailored recommendations.",
+      category: 'Desktop App', year: '2026', tags: ['Python', 'Gsap', 'Three.js'],
       images: ['assets/images/projects/cyberdiag/image1.png', 'assets/images/projects/cyberdiag/image2.png', 'assets/images/projects/cyberdiag/image3.png'],
     },
     'zenith': {
-      desc: isEn ? "Innovative web browser focused on privacy and performance, featuring a built-in ad blocker, optimized tab management, and extensive customization." : "Navigateur web innovant axé sur la confidentialité et la performance, avec bloqueur de publicités intégré, gestion optimisée des onglets et personnalisation poussée.",
-      category: isEn ? 'Desktop App' : 'Application Desktop', year: '2026', tags: ['Electron', 'JavaScript', 'Three.js'],
+      desc: "Innovative web browser focused on privacy and performance, featuring a built-in ad blocker, optimized tab management, and extensive customization.",
+      category: 'Desktop App', year: '2026', tags: ['Electron', 'JavaScript', 'Three.js'],
       images: ['assets/images/projects/Zenith/image1.png', 'assets/images/projects/Zenith/image2.png', 'assets/images/projects/Zenith/image3.png'],
     },
     'skymcdb': {
-      desc: isEn ? "A powerful and intuitive tool designed to manage, organize, and optimize your Minecraft building projects, developed specifically for builders." : "Un outil puissant et intuitif conçu pour gérer, organiser et optimiser vos projets de construction Minecraft, développé spécifiquement pour les builders.",
-      category: isEn ? 'Desktop App' : 'Application Desktop', year: '2024', tags: ['Java', 'JavaFX', 'CSS'],
+      desc: "A powerful and intuitive tool designed to manage, organize, and optimize your Minecraft building projects, developed specifically for builders.",
+      category: 'Desktop App', year: '2024', tags: ['Java', 'JavaFX', 'CSS'],
       images: ['assets/images/projects/skymcdb/image.png', 'assets/images/projects/skymcdb/image2.png', 'assets/images/projects/skymcdb/image3.png', 'assets/images/projects/skymcdb/image4.png'],
     },
     'chromablock': {
-      desc: isEn ? "Web adaptation of SkymcDB to reach a wider audience, introducing brand new features for Minecraft builders." : "Adaptation web de SkymcDB, pour élargir l'audience, permettant des fonctionnalités inédites dans le domaine du build Minecraft.",
+      desc: "Web adaptation of SkymcDB to reach a wider audience, introducing brand new features for Minecraft builders.",
       category: 'Web Application', year: '2024', tags: ['JavaScript', 'HTML', 'CSS'],
       images: ['assets/images/projects/chromablock/image1.png', 'assets/images/projects/chromablock/image2.png', 'assets/images/projects/chromablock/image3.png'],
     },
     'symphony': {
-      desc: isEn ? "Web application allowing users to host and stream their music, as well as discover music published by others on the platform." : "Application web permettant aux utilisateurs d'héberger et lire leurs musiques ainsi que celles publiées par d'autres utilisateurs sur la plateforme.",
+      desc: "Web application allowing users to host and stream their music, as well as discover music published by others on the platform.",
       category: 'Web Application', year: '2024', tags: ['Netlify Functions', 'JavaScript', 'HTML/CSS'],
       images: ['assets/images/projects/symphony/image2.png', 'assets/images/projects/symphony/image.png', 'assets/images/projects/symphony/image3.png'],
     },
     'echo': {
-      desc: isEn ? "Web interface to interact and chat with a local Artificial Intelligence (Qwen). Smooth and private conversational experience." : "Interface web permettant d'interagir et discuter avec une intelligence artificielle fonctionnant en local (Qwen). Expérience conversationnelle fluide et privée.",
-      category: isEn ? 'AI / Web' : 'IA / Web', year: '2024', tags: ['JavaScript', 'HTML/CSS', 'AI Local'],
+      desc: "Web interface to interact and chat with a local Artificial Intelligence (Qwen). Smooth and private conversational experience.",
+      category: 'AI / Web', year: '2024', tags: ['JavaScript', 'HTML/CSS', 'AI Local'],
       images: ['assets/images/projects/echo/image.png'],
     },
   };
